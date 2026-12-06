@@ -44,6 +44,8 @@ header { padding: 64px 0 36px; text-align: center; border-bottom: 1px solid var(
 .kicker { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 18px 0 22px; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
 h1 span { display: block; font-weight: 400; font-size: .5em; line-height: 1.35; letter-spacing: 0; margin: 12px auto 0; max-width: 32em; color: var(--muted); text-wrap: balance; }
+.group-badge { display: inline-block; border: 1px solid var(--accent); border-radius: 999px; padding: 8px 14px; margin-bottom: 20px; font: 700 12px/1 var(--sans); letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 0; margin: 14px 0; list-style: none; font: 500 16px/1.5 var(--sans); }
 .authors { font-size: 19px; margin: 0 0 8px; }
 .authors a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .authors a:hover { text-decoration-color: var(--accent); }
@@ -181,10 +183,16 @@ tr.group td { font: 600 13px/1.4 var(--sans); color: var(--muted); background: t
 
 <header>
   <div class="wrap">
-    <div class="kicker">Project Report</div>
+    <div class="group-badge">Group 22 · CIS 5810</div>
+    <div class="kicker">Computer Vision · Fall 2026</div>
     <h1>3D Localization of a Sports Ball from a Single Monocular Camera
       <span>Physically valid soccer ball flights from broadcast video</span></h1>
-    <p class="authors"><span class="name"><a href="https://scholar.google.com/citations?user=JikCewwAAAAJ&amp;hl=en">Ritabrata Chakraborty</a></span></p>
+    <ul class="team" aria-label="Project team">
+      <li>Ashwani Prasad</li>
+      <li><a href="https://scholar.google.com/citations?user=JikCewwAAAAJ&amp;hl=en" style="color:inherit">Ritabrata Chakraborty</a></li>
+      <li>Reagan Buvens</li>
+    </ul>
+    <p class="affil">University of Pennsylvania · Final Project</p>
     <div class="buttons">
       <a class="btn" href="#demo">Demo</a>
       <a class="btn ghost" href="https://github.com/Ritabrata-Chakraborty/3D-Localization-of-a-Sports-Ball-from-a-Single-Monocular-Camera"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
@@ -228,6 +236,7 @@ tr.group td { font: 600 13px/1.4 var(--sans); color: var(--muted); background: t
 
 </main>
 <footer class="wrap">
+  <p><b>Group 22 · CIS 5810 Computer Vision · University of Pennsylvania</b><br>Ashwani Prasad · Ritabrata Chakraborty · Reagan Buvens</p>
   <p>Video and data: the LP match released by Grad <i>et al.</i>, non-commercial research use only. Ball detector: SoccerNet-v3D. Calibration: PnLCalib (Guti&eacute;rrez-P&eacute;rez and Agudo).</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
