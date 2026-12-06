@@ -168,8 +168,6 @@
   // ---------------------------------------------------------------- app
   var SETTINGS = [['gt', 'GT inputs: dataset track and camera'], ['real', 'Real: published YOLO + PnLCalib'],
     ['heads', 'Real + heads ft (det,cal)']];
-  var PRIORS = [['frozen', 'Prior: chosen on validation'], ['none', 'Prior: none'], ['gauss', 'Prior: Gaussian'],
-    ['subspace1', 'Prior: weak-direction, weight 1'], ['subspace3', 'Prior: weak-direction, weight 3']];
   // Display name -> method key in the clip file ('base' / 'ft' are followed by the prior).
   var METHODS = [['LM-fitg', 'lm_fitg'], ['Grad et al.', 'grad'], ['ArcPrior Base', 'base'], ['ArcPrior ft', 'ft']];
 
@@ -196,7 +194,6 @@
     var levels = [['true', 'correct'], ['off', 'wrong (0.5 m off)'], ['none', 'not given']];
     var selStart = select('Start contact height', levels.map(function (l) { return [l[0], 'Start height: ' + l[1]]; }));
     var selEnd = select('End contact height', levels.map(function (l) { return [l[0], 'End height: ' + l[1]]; }));
-    var selPrior = select('ArcPrior prior', PRIORS);
     var selShare = select('Seen part of the flight', [['1', 'Whole flight seen (end contact known)']].concat(
       [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3].map(function (q) { return [String(q), Math.round(q * 100) + ' % seen, rest forecast']; })));
     var toggles = {};
@@ -206,7 +203,7 @@
       toggles[key] = c; return l;
     }
     var playBtn = el('button', { type: 'button' }, 'Pause');
-    [selFlight, selView, selSetting, selShare, selStart, selEnd, selPrior].forEach(function (x) { controls.appendChild(x); });
+    [selFlight, selView, selSetting, selShare, selStart, selEnd].forEach(function (x) { controls.appendChild(x); });
     var toggleBox = el('div', { class: 'demo-controls' });
     [toggle('yolo', 'YOLO boxes', true), toggle('pnl', 'PnLCalib lines', true), toggle('track', 'Tracked ball', true),
      toggle('air', '3D paths', true), toggle('ground', 'Ground tracks', false), playBtn].forEach(function (x) { toggleBox.appendChild(x); });
@@ -243,7 +240,7 @@
     function entry(key) {
       var setting = selSetting.value, ms = clip.methods[setting] || {};
       if (key === 'base' || key === 'ft') {
-        var prior = selPrior.value === 'frozen' ? clip.frozen[setting + ':' + key] : selPrior.value;
+        var prior = clip.frozen[setting + ':' + key];
         if (!prior) return null;
         key = key + ':' + prior;
       }
@@ -408,7 +405,7 @@
     }
     selFlight.addEventListener('change', function () { fillViews(); loadClip(); });
     selView.addEventListener('change', loadClip);
-    [selSetting, selShare, selStart, selEnd, selPrior].forEach(function (s) { s.addEventListener('change', rebuild); });
+    [selSetting, selShare, selStart, selEnd].forEach(function (s) { s.addEventListener('change', rebuild); });
     ['yolo', 'pnl', 'track'].forEach(function (k) { toggles[k].addEventListener('change', drawOverlay); });
     ['air', 'ground'].forEach(function (k) { toggles[k].addEventListener('change', refresh); });
     playBtn.addEventListener('click', function () { if (video.paused) { video.play(); playBtn.textContent = 'Pause'; } else { video.pause(); playBtn.textContent = 'Play'; } });

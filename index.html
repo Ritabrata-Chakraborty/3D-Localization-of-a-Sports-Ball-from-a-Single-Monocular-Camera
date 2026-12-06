@@ -193,7 +193,7 @@ tr.group td { font: 600 13px/1.4 var(--sans); color: var(--muted); background: t
 </header>
 
 <nav class="toc" aria-label="Sections"><div class="wrap">
-  <a href="#overview">Overview</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="#limits">Limitations</a>
+  <a href="#overview">Overview</a><a href="#approach">Approach</a><a href="#demo">Demo</a><a href="#limits">Limitations</a>
 </div></nav>
 
 <main class="wrap">
@@ -215,17 +215,6 @@ tr.group td { font: 600 13px/1.4 var(--sans); color: var(--muted); background: t
   </ol>
 </section>
 
-<section id="results">
-  <h2>Results</h2>
-  <div class="stats">
-    <div class="stat"><b>2.65&nbsp;m</b><small>median 3D error from broadcast video (detector and calibration fine-tuned on the other half), vs 2.99&nbsp;m for physics alone</small></div>
-    <div class="stat"><b>6.7&nbsp;m</b><small>on the unseen part of partly seen flights, vs 9.2&nbsp;m for physics alone</small></div>
-    <div class="stat"><b>1.86&nbsp;m</b><small>without contact heights (ground-truth 2D inputs), vs 2.28&nbsp;m for the published optimiser of Grad <i>et al.</i></small></div>
-    <div class="stat"><b>398</b><small>airborne flights of one professional match with 3D ground truth</small></div>
-  </div>
-  <p class="note">Evaluated on the public match of Grad <i>et al.</i>, the only one we know of with both broadcast video and 3D ball ground truth, using cross-validation over the two halves.</p>
-</section>
-
 <section id="demo">
   <h2>Interactive Demo</h2>
   <p class="note">Nine test flights, each seen by the broadcast camera and five fixed cameras. Choose the flight, the camera, the inputs (ground truth or video), how much of the flight is seen and whether the contact heights are given. The video shows the detections, the pitch lines and each method's 3D path projected into the frame; the 3D view shows the same paths (drag to rotate, scroll to zoom). All outputs are precomputed. Footage from the dataset of Grad <i>et al.</i>, shown for non-commercial research.</p>
@@ -243,6 +232,6 @@ tr.group td { font: 600 13px/1.4 var(--sans); color: var(--muted); background: t
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="assets/demo.js?v=5"></script>
+<script src="assets/demo.js?v=6"></script>
 </body>
 </html>
