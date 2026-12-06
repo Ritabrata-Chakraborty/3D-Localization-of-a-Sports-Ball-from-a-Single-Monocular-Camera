@@ -5,7 +5,7 @@
   'use strict';
   // One solid colour per method, the same in the video overlay and the 3D view.
   var COLORS = { 'Ground truth': '#ffffff', 'Ours': '#E69F00', 'ArcPrior ft': '#D55E00',
-    'Grad et al.': '#56B4E9', 'LM-fitg': '#009E73' };
+    'Grad et al.': '#56B4E9' };
   // The data's world frame (x, y, z up) is left-handed, so the 3D view mirrors y to show the pitch
   // as the camera sees it.
   var MIRROR_Y = -1;
@@ -169,7 +169,7 @@
   var SETTINGS = [['gt', 'GT inputs: dataset track and camera'], ['real', 'Real: published YOLO + PnLCalib'],
     ['heads', 'Real + heads ft (det,cal)']];
   // Display name -> method key in the clip file ('base' / 'ft' are followed by the prior).
-  var METHODS = [['LM-fitg', 'lm_fitg'], ['Grad et al.', 'grad'], ['Ours', 'base'], ['ArcPrior ft', 'ft']];
+  var METHODS = [['Grad et al.', 'grad'], ['Ours', 'base'], ['ArcPrior ft', 'ft']];
 
 
   async function start(root) {
