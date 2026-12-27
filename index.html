@@ -787,7 +787,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty<span>Project Brief · CIS 5810</span></a>
-    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#limits">Limitations</a></nav>
+    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#resources">Resources</a><a href="#citation">Citation</a></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
@@ -837,20 +837,44 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
   </div>
 </section>
 
-<section id="limits" class="page-section">
+<section id="resources" class="page-section">
   <div class="wrap">
     <div class="section-heading">
-      <span class="eyebrow">Scope</span>
-      <h2>Limitations &amp; Notes</h2>
+      <span class="eyebrow">Materials</span>
+      <h2>Resources</h2>
     </div>
-    <ul class="brief-list prose">
-      <li><b>Single Match:</b> All results come from one match with hand-marked contact frames.</li>
-      <li><b>Error Sources:</b> Most remaining error comes from missed detections and imperfect camera calibration rather than the flight model.</li>
-      <li><b>Generalization:</b> Because the pipeline requires only viewing rays, contact frames, and a flight model, it extends naturally to other ball sports.</li>
-    </ul>
+    <ul class="brief-list prose" style="margin-top:0"><li><a href="#demo">Interactive Demo</a> — nine test flights across broadcast and five fixed cameras.</li><li><a href="https://github.com/Ritabrata-Chakraborty/3D-Localization-of-a-Sports-Ball-from-a-Single-Monocular-Camera">Code (GitHub)</a> — ball tracking, calibration, and 3D localization pipeline.</li><li><a href="https://ritabrata-chakraborty.github.io/Broadcast-to-3D-Ball-Flights/">Related Paper</a> — From Broadcast Video to 3D Soccer Ball Flights.</li></ul>
   </div>
 </section>
 
+<section id="citation" class="page-section">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Reference</span>
+        <h2>Citation</h2>
+      </div>
+      <button class="copy" type="button" onclick="var pre=this.closest('section').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){var b=this;b.textContent='Copied';setTimeout(function(){b.textContent='Copy BibTeX'},1500)}.bind(this))">Copy BibTeX</button>
+    </div>
+    <pre id="bib">@misc{prasad2026ball3d,
+  title        = {3D Localization of a Sports Ball from a Single Monocular Camera},
+  author       = {Prasad, Ashwani and Chakraborty, Ritabrata and Buvens, Reagan},
+  year         = {2026},
+  howpublished = {University of Pennsylvania, CIS 5810 Computer Vision (Group 22)},
+  url          = {https://ritabrata-chakraborty.github.io/3D-Localization-of-a-Sports-Ball-from-a-Single-Monocular-Camera/}
+}</pre>
+  </div>
+</section>
+
+<section id="license" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Terms</span>
+      <h2>License &amp; Notes</h2>
+    </div>
+    <p class="note" style="margin-top:0"><b>Limitations &amp; Scope.</b> All results come from a single match with hand-marked contact frames; most remaining error stems from missed detections and imperfect camera calibration.</p><p class="note"><b>Data &amp; Attribution.</b> Video and data come from the LP match released by Grad <i>et al.</i> for non-commercial research use only. Ball detector: SoccerNet-v3D; calibration: PnLCalib (Guti&eacute;rrez-P&eacute;rez and Agudo).</p>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
